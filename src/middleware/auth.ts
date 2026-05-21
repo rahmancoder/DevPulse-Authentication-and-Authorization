@@ -69,6 +69,8 @@ const auth = (...roles: ROLES[]) => {
             // Now we have to set global namespace 
             req.user = decodedToken;
 
+            // We can use this req.user value in CreateIssue service business logic to set reporter_id from req.user.id
+
 
             next();
         }

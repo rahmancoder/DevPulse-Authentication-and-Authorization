@@ -6,8 +6,15 @@ const createIssue = async (req: Request, res: Response) => {
 
     try {
 
+        const userID = req.user?.id;
+        console.log("User ID from JWT Payload:", userID);
 
-        const result = await issueService.createIssueIntoDB(req.body);
+        const result = await issueService.createIssueIntoDB(req.body, userID);
+        // console.log("Issue Controller:", req.user);
+
+        console.log("Issue Controller:", req.user?.id);
+
+
         console.log(result);
 
         res.status(201).json({
