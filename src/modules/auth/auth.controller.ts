@@ -45,17 +45,30 @@ const loginUser = async (req: Request, res: Response) => {
     try {
         const result = await authService.loginUserIntoDB(req.body);
 
+        const { accessToken } = result;
+
+        console.log(accessToken);
+
         console.log(result);
 
         res.status(200).json({
-            message: "User logged in successfully",
+            success: true,
+            message: "User login successfully with token",
+            data: result,
         });
 
     }
 
-    catch (error: any) { }
+    catch (error: any) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to login",
+            error: error.message,
+        });
+    }
 
-}
+
+};
 
 export const authController = {
     signUpUser,

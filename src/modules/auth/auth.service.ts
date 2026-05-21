@@ -4,6 +4,7 @@ import bcrypt from "bcrypt";
 import type { IUser } from "./authUser.interface"
 import { pool } from "../../db";
 import jwt from "jsonwebtoken";
+import config from "../../config";
 
 
 
@@ -67,10 +68,18 @@ const loginUserIntoDB = async (payload: { email: string, password: string }) => 
         role: user.role,
     };
 
-    const accessToken = jwt.sign(jwtPayload, process.env.JWT_SECRET_KEY as string, { expiresIn: "1h" });
+    const accessToken = jwt.sign(jwtPayload, config.jwt_secret_key, { expiresIn: "1d" });
 
+    const userAdditionalInfo = {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        created_at: user.created_at,
+        updated_at: user.updated_at,
+    };
 
-    return { accessToken };
+    return { token: accessToken, user: userAdditionalInfo };
 }
 
 
