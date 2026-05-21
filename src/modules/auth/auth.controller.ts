@@ -45,9 +45,9 @@ const loginUser = async (req: Request, res: Response) => {
     try {
         const result = await authService.loginUserIntoDB(req.body);
 
-        const { accessToken } = result;
+        const { token } = result;
 
-        console.log(accessToken);
+        console.log(token);
 
         console.log(result);
 
