@@ -41,13 +41,23 @@ const signUpUser = async (req: Request, res: Response) => {
     // });
 }
 
-// const loginUser = (req, res) => {
-//     res.status(200).json({
-//         message: "User logged in successfully",
-//     });
-// }
+const loginUser = async (req: Request, res: Response) => {
+    try {
+        const result = await authService.loginUserIntoDB(req.body);
+
+        console.log(result);
+
+        res.status(200).json({
+            message: "User logged in successfully",
+        });
+
+    }
+
+    catch (error: any) { }
+
+}
 
 export const authController = {
     signUpUser,
-    // loginUser,
+    loginUser,
 }
