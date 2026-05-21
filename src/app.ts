@@ -1,6 +1,7 @@
 import type { Application, Request, Response } from "express";
 
 import express from "express";
+import { authRoutes } from "./modules/auth/auth.route";
 
 
 const app: Application = express();
@@ -19,6 +20,7 @@ app.get("/", (req: Request, res: Response) => {
     });
 });
 
+app.use("/api/auth", authRoutes);
 
 export default app;
 
