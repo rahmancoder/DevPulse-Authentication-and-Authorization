@@ -73,7 +73,49 @@ const getAllIssues = async (req: Request, res: Response) => {
 
 
 
+
+
+const getSingleIssue = async (req: Request, res: Response) => {
+
+    const { id } = req.params;
+    // console.log(req.params.id);
+
+    console.log(id);
+
+    try {
+        const result = await issueService.getSingleIssueByIdFromDB(id as string);
+
+        console.log(result);
+
+        if (!result) {
+            return res.status(404).json({
+                success: false,
+                message: "Issue not found",
+                data: {},
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Single Issue retrieved successfully",
+            data: result,
+        });
+    }
+
+    catch (error: any) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to get issue",
+            error: error.message,
+        });
+    }
+
+
+};
+
+
 export const issueController = {
     createIssue,
     getAllIssues,
+    getSingleIssue,
 }

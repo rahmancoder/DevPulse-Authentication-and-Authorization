@@ -1,5 +1,6 @@
 import type { Request } from "express";
 import { pool } from "../../db";
+import type { IIssue } from "./issues.interface";
 
 
 const createIssueIntoDB = async (payload: any, userID: number) => {
@@ -78,7 +79,62 @@ const getAllIssuesFromDB = async () => {
 };
 
 
+
+const getSingleIssueByIdFromDB = async (id: string) => {
+
+    const issueResult = await pool.query(`
+        SELECT * FROM issues WHERE id=$1
+    `,
+        [id],);
+
+    // return issueResult.rows[0];
+
+    const reporterInfo = await pool.query(`
+        SELECT id, name, role FROM users WHERE id IN (SELECT reporter_id FROM issues)
+    `);
+
+
+    const issues = issueResult.rows[0];
+
+    const users = reporterInfo.rows[0];
+
+    return { issues, users };
+
+
+
+    // const formattedIssues = issues.map((issue) => {
+
+    //     const reporter = users.find((user) => user.id === issue.reporter_id);
+
+    //     return {
+    //         id: issue.id,
+    //         title: issue.title,
+    //         description: issue.description,
+    //         type: issue.type,
+    //         status: issue.status,
+
+    //         reporter: {
+    //             id: reporter?.id,
+    //             name: reporter?.name,
+    //             role: reporter?.role,
+    //         },
+
+    //         created_at: issue?.created_at,
+    //         updated_at: issue?.updated_at,
+    //     };
+
+
+    // });
+
+    // return formattedIssues;
+    // return formattedIssues.rows;
+
+    // return formattedIssues.rows[0];
+};
+
+
 export const issueService = {
     createIssueIntoDB,
     getAllIssuesFromDB,
+    getSingleIssueByIdFromDB,
 }
