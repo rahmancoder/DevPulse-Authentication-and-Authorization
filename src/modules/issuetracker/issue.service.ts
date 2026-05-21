@@ -148,7 +148,7 @@ const getSingleIssueByIdFromDB = async (id: string) => {
 
 const updateIssueInDB = async (id: string, payload: IIssue) => {
 
-    const { title, description, type } = payload;
+    const { title, description, type, status, updated_at } = payload;
 
     const result = await pool.query(`
         UPDATE issues
