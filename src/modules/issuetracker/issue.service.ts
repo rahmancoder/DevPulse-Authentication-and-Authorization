@@ -29,7 +29,11 @@ const createIssueIntoDB = async (payload: any, userID: number) => {
 
 const getAllIssuesFromDB = async () => {
 
-    const result = await pool.query(`
+    // const result = await pool.query(`
+    //     SELECT * FROM issues
+    // `);
+
+    const issueResult = await pool.query(`
         SELECT * FROM issues
     `);
 
@@ -37,9 +41,39 @@ const getAllIssuesFromDB = async () => {
         SELECT id, name, role FROM users WHERE id IN (SELECT reporter_id FROM issues)
     `);
 
-    return { issues: result.rows, reporterInfo: reporterInfo.rows };
+    // return { issues: result.rows, reporterInfo: reporterInfo.rows };
     // return { issues: result, reporterInfo: reporterInfo };
 
+    const issues = issueResult.rows;
+
+    const users = reporterInfo.rows;
+
+
+    const formattedIssues = issues.map((issue) => {
+
+        const reporter = users.find((user) => user.id === issue.reporter_id);
+
+        return {
+            id: issue.id,
+            title: issue.title,
+            description: issue.description,
+            type: issue.type,
+            status: issue.status,
+
+            reporter: {
+                id: reporter?.id,
+                name: reporter?.name,
+                role: reporter?.role,
+            },
+
+            created_at: issue.created_at,
+            updated_at: issue.updated_at,
+        };
+
+
+    });
+
+    return formattedIssues;
 
 };
 

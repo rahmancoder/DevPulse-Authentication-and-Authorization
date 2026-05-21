@@ -45,10 +45,10 @@ const getAllIssues = async (req: Request, res: Response) => {
 
         console.log(result);
 
-        const { issues, reporterInfo } = result;
+        // const { issues, reporterInfo } = result;
 
-        console.log("Issues:", issues);
-        console.log("Reporter Info:", reporterInfo);
+        // console.log("Issues:", issues);
+        // console.log("Reporter Info:", reporterInfo);
 
 
 
