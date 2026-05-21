@@ -114,8 +114,46 @@ const getSingleIssue = async (req: Request, res: Response) => {
 };
 
 
+const updateIssue = async (req: Request, res: Response) => {
+
+    const { id } = req.params;
+
+    try {
+
+        const result = await issueService.updateIssueInDB(id as string, req.body);
+
+        console.log(result);
+
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Issue not found",
+                data: {},
+            });
+        }
+
+
+        res.status(200).json({
+            success: true,
+            message: "Issue updated successfully",
+            data: result.rows[0],
+        });
+    }
+
+    catch (error: any) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to update issue",
+            error: error.message,
+        });
+    }
+};
+
+
 export const issueController = {
     createIssue,
     getAllIssues,
     getSingleIssue,
+    updateIssue,
 }

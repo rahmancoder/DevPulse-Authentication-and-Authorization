@@ -145,8 +145,29 @@ const getSingleIssueByIdFromDB = async (id: string) => {
 };
 
 
+
+const updateIssueInDB = async (id: string, payload: IIssue) => {
+
+    const { title, description, type } = payload;
+
+    const result = await pool.query(`
+        UPDATE issues
+        SET 
+        title=$1, 
+        description=$2, 
+        type=$3, 
+        status=COALESCE($4, status),
+        updated_at=NOW()
+        WHERE id=$5
+        RETURNING *
+    `, [title, description, type, status, updated_at, id]);
+
+    return result.rows[0];
+};
+
 export const issueService = {
     createIssueIntoDB,
     getAllIssuesFromDB,
     getSingleIssueByIdFromDB,
+    updateIssueInDB,
 }
