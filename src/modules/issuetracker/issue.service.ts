@@ -82,6 +82,7 @@ const getAllIssuesFromDB = async () => {
 
 const getSingleIssueByIdFromDB = async (id: string) => {
 
+    // const issueId = parseInt(id);
     const issueResult = await pool.query(`
         SELECT * FROM issues WHERE id=$1
     `,
@@ -89,42 +90,53 @@ const getSingleIssueByIdFromDB = async (id: string) => {
 
     // return issueResult.rows[0];
 
+    const issues = issueResult.rows[0];
+
+    if (!issues) {
+        throw new Error("Issue not found");
+    }
+
+
     const reporterInfo = await pool.query(`
         SELECT id, name, role FROM users WHERE id IN (SELECT reporter_id FROM issues)
     `);
 
 
-    const issues = issueResult.rows[0];
+    // const issues = issueResult.rows[0];
 
-    const users = reporterInfo.rows[0];
-
-    return { issues, users };
-
+    // const users = reporterInfo.rows[0];
+    const reporter = reporterInfo.rows[0];
 
 
-    // const formattedIssues = issues.map((issue) => {
+    if (!reporter) {
+        throw new Error("Reporter User not found");
+    }
 
-    //     const reporter = users.find((user) => user.id === issue.reporter_id);
-
-    //     return {
-    //         id: issue.id,
-    //         title: issue.title,
-    //         description: issue.description,
-    //         type: issue.type,
-    //         status: issue.status,
-
-    //         reporter: {
-    //             id: reporter?.id,
-    //             name: reporter?.name,
-    //             role: reporter?.role,
-    //         },
-
-    //         created_at: issue?.created_at,
-    //         updated_at: issue?.updated_at,
-    //     };
+    // return { issues, users };
 
 
-    // });
+    const formattedIssue = {
+        id: issues.id,
+        title: issues.title,
+        description: issues.description,
+        type: issues.type,
+        status: issues.status,
+
+        reporter: {
+            id: reporter?.id,
+            name: reporter?.name,
+            role: reporter?.role,
+        },
+
+        created_at: issues.created_at,
+        updated_at: issues.updated_at,
+    };
+
+    return formattedIssue;
+
+
+
+
 
     // return formattedIssues;
     // return formattedIssues.rows;
