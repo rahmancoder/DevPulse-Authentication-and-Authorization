@@ -5,18 +5,20 @@ import sendResponse from "../../utility/sendResponse";
 const signUpUser = async (req: Request, res: Response) => {
     //  console.log(req.body);
 
-    console.log("coonection ok")
+    console.log("coonection ok");
     try {
 
         const result = await authService.signUpUserIntoDB(req.body);
 
+        console.log(req.body);
         console.log(result);
 
         sendResponse(res, {
             statusCode: 201,
             success: true,
             message: "User Signed Up Successfully",
-            data: result.rows[0],
+            // data: result.rows[0],
+            data: result,
         });
 
     }

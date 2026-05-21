@@ -1,1 +1,11 @@
-import { Router } from " express\;\nimport { authController } from \./auth.controller\;\n\n\nconst router = Router();\n\n// signup implemented\nrouter.post(\/\, authController.signUpUser);\n\n// router.post(\/login\, authController.loginUser);\n\n\nexport const authRoutes = router;\n
+import { Router } from "express";
+import { authController } from "./auth.controller";
+
+
+
+const router = Router();
+
+router.post("/signup", authController.signUpUser);
+
+
+export const authRoutes = router;

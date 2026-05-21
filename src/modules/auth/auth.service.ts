@@ -16,7 +16,8 @@ const signUpUserIntoDB = async (payload: IUser) => {
     const hashPassword = await bcrypt.hash(password, 10);
 
 
-    const result = await pool.query(`
+    const result = await pool.query(
+        `
     INSERT INTO users (name, email, password,role) VALUES($1, $2, $3, COALESCE($4, 'contributor')) RETURNING *
     
     
