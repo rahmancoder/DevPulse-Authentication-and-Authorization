@@ -5,7 +5,7 @@ import { issueController } from "./issue.controller";
 
 const router = Router();
 
-router.post("/issues", issueController.createIssue);
+router.post("/", issueController.createIssue);
 
 
 
