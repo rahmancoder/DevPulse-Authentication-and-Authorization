@@ -12,5 +12,9 @@ router.post("/", auth(USER_ROLES.contributor, USER_ROLES.maintainer), issueContr
 
 
 
+router.get("/", issueController.getAllIssues);
+
+
+
 
 export const issueRoutes = router;

@@ -24,9 +24,27 @@ const createIssueIntoDB = async (payload: any, userID: number) => {
 
 
 
-}
+};
+
+
+const getAllIssuesFromDB = async () => {
+
+    const result = await pool.query(`
+        SELECT * FROM issues
+    `);
+
+    const reporterInfo = await pool.query(`
+        SELECT id, name, role FROM users WHERE id IN (SELECT reporter_id FROM issues)
+    `);
+
+    return { issues: result.rows, reporterInfo: reporterInfo.rows };
+    // return { issues: result, reporterInfo: reporterInfo };
+
+
+};
 
 
 export const issueService = {
     createIssueIntoDB,
+    getAllIssuesFromDB,
 }

@@ -36,6 +36,44 @@ const createIssue = async (req: Request, res: Response) => {
 
 }
 
+
+const getAllIssues = async (req: Request, res: Response) => {
+
+    try {
+
+        const result = await issueService.getAllIssuesFromDB();
+
+        console.log(result);
+
+        const { issues, reporterInfo } = result;
+
+        console.log("Issues:", issues);
+        console.log("Reporter Info:", reporterInfo);
+
+
+
+
+        res.status(200).json({
+            success: true,
+            message: "Issues retrieved successfully",
+            data: result,
+        });
+
+    }
+
+    catch (error: any) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to get issues",
+            error: error.message,
+        });
+    }
+
+};
+
+
+
 export const issueController = {
     createIssue,
+    getAllIssues,
 }
