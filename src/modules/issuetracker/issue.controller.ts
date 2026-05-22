@@ -120,10 +120,10 @@ const updateIssue = async (req: Request, res: Response) => {
 
     try {
 
-        // const userID = req.user?.id;
-        // console.log("User ID from JWT Payload:", userID);
+        const userID = req.user?.id;
+        console.log("User ID from JWT Payload:", userID);
 
-        const result = await issueService.updateIssueInDB(id as string, req.body);
+        const result = await issueService.updateIssueInDB(id as string, req.body, userID);
 
         console.log("Controller result:", result);
 

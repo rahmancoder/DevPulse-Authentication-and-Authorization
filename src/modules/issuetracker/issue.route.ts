@@ -18,7 +18,7 @@ router.get("/", issueController.getAllIssues);
 router.get("/:id", issueController.getSingleIssue);
 
 
-router.put("/:id", issueController.updateIssue);
+router.put("/:id", auth(USER_ROLES.contributor, USER_ROLES.maintainer), issueController.updateIssue);
 
 
 
