@@ -16,7 +16,7 @@ const signUpUser = async (req: Request, res: Response) => {
         sendResponse(res, {
             statusCode: 201,
             success: true,
-            message: "User Signed Up Successfully",
+            message: "User registered successfully",
             // data: result.rows[0],
             data: result,
         });
@@ -53,7 +53,7 @@ const loginUser = async (req: Request, res: Response) => {
 
         res.status(200).json({
             success: true,
-            message: "User login successfully with token",
+            message: "Login successful ",
             data: result,
         });
 

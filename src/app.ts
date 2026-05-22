@@ -1,3 +1,5 @@
+import cors from "cors";
+
 import type { Application, Request, Response } from "express";
 
 import express from "express";
@@ -11,6 +13,15 @@ const app: Application = express();
 app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
+
+
+app.use(
+    cors({
+        origin: "http://localhost:3000",
+    }),
+);
+
+
 
 app.get("/", (req: Request, res: Response) => {
 
