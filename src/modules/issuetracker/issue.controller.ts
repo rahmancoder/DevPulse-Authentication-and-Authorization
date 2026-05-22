@@ -64,7 +64,7 @@ const getAllIssues = async (req: Request, res: Response) => {
 
         const result = await issueService.getAllIssuesFromDB(query);
 
-        console.log(result);
+        console.log("query result:", result);
 
         // const { issues, reporterInfo } = result;
 

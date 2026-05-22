@@ -104,7 +104,19 @@ const getAllIssuesFromDB = async (query: IssueQuery) => {
 
     });
 
+    // return formattedIssues || issueResult.rows;
+
+
     return formattedIssues;
+
+
+
+
+
+
+
+
+
 
 };
 
