@@ -36,23 +36,28 @@ const getAllIssuesFromDB = async (query: IssueQuery) => {
 
     const { sort = "newest", type, status } = query;
 
+    // console.log("Received query parameters:", { sort, type, status });
+
     let queryfilter = `SELECT * FROM issues `;
 
-    const queryKeys: string[] = [];
-    const queryValues: string[] = [];
 
-    if (type) {
-        queryValues.push("type");
-        queryKeys.push(`type=$${queryValues.length}`);
+    if (type === "bug") {
+        queryfilter += `WHERE type='bug' `;
+
+    }
+    if (type === "feature_request") {
+        queryfilter += `WHERE type='feature_request' `;
     }
 
-    if (status) {
-        queryValues.push("status");
-        queryKeys.push(`status=$${queryValues.length}`);
+    if (status === "open") {
+        queryfilter += `WHERE status='open' `;
+    }
+    if (status === "in_progress") {
+        queryfilter += `WHERE status='in_progress' `;
     }
 
-    if (queryValues.length > 0) {
-        queryfilter += `WHERE ${queryKeys.join(" AND ")} `;
+    if (status === "resolved") {
+        queryfilter += `WHERE status='resolved' `;
     }
 
     if (sort === "newest") {
@@ -62,7 +67,7 @@ const getAllIssuesFromDB = async (query: IssueQuery) => {
         queryfilter += `ORDER BY created_at ASC`;
     }
 
-    const issueResult = await pool.query(queryfilter, queryValues);
+    const issueResult = await pool.query(queryfilter);
 
     // const issueResult = await pool.query(`
     //     SELECT * FROM issues
