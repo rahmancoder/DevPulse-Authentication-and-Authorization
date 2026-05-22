@@ -21,6 +21,9 @@ router.get("/:id", issueController.getSingleIssue);
 router.put("/:id", auth(USER_ROLES.contributor, USER_ROLES.maintainer), issueController.updateIssue);
 
 
+router.delete("/:id", auth(USER_ROLES.maintainer), issueController.deleteIssue);
+
+
 
 
 

@@ -200,9 +200,29 @@ const updateIssueInDB = async (id: string, payload: IIssue, userID: string) => {
 
 };
 
+
+
+
+
+
+const deleteIssueFromDB = async (id: string) => {
+
+
+    // Do i need to check here from database users table 
+    // for maintainer role or not 
+
+    const result = await pool.query(`
+        DELETE FROM issues WHERE id=$1 RETURNING *
+    `, [id]);
+
+    // return result.rows[0];
+    return result;
+};
+
 export const issueService = {
     createIssueIntoDB,
     getAllIssuesFromDB,
     getSingleIssueByIdFromDB,
     updateIssueInDB,
+    deleteIssueFromDB,
 }
