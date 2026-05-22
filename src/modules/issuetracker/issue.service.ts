@@ -171,7 +171,7 @@ const updateIssueInDB = async (id: string, payload: IIssue, userID: string) => {
     const issue = reporterInfo.rows[0];
 
 
-    const { title, description, type } = payload;
+    const { title, description, type, status } = payload;
     console.log("Payload received for update:", payload);
 
 
@@ -180,13 +180,14 @@ const updateIssueInDB = async (id: string, payload: IIssue, userID: string) => {
         const result = await pool.query(`
         UPDATE issues
         SET 
-        title=$1, 
-        description=$2, 
-        type=$3, 
+        title=COALESCE($1, title), 
+        description=COALESCE($2, description), 
+        type=COALESCE($3, type), 
+        status=COALESCE($4, status),
         updated_at=NOW()
-        WHERE id=$4
+        WHERE id=$5
         RETURNING *
-    `, [title, description, type, id]);
+    `, [title, description, type, status, id]);
 
         return result.rows[0];
     }
