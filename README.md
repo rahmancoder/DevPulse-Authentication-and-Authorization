@@ -21,16 +21,16 @@ It includes:
 
 ##  Technology Stack
 
-| Technology | Purpose |
-| --- | --- |
-| :contentReference[oaicite:0]{index=0} | Runtime environment |
-| :contentReference[oaicite:1]{index=1} | Type-safe JavaScript/TypeScript |
-| :contentReference[oaicite:2]{index=2} | Dynamic Routing |
-| :contentReference[oaicite:3]{index=3} | Relational database |
-| Raw SQL (`pg` driver) | Direct database queries |
-| :contentReference[oaicite:4]{index=4} | Password hashing |
-| :contentReference[oaicite:5]{index=5} | JWT authentication |
-| :contentReference[oaicite:6]{index=6} | Standard HTTP status handling |
+|  Technology                      |
+| ---------------------------------|
+| Runtime environment              |
+| Type-safe JavaScript/TypeScript  |
+| Dynamic Routing                  |
+| Relational database              |
+| Raw SQL  Direct database queries |
+| Password hashing                 |
+| JWT authentication               |
+| Standard HTTP status handling    |
 
 ---
 
