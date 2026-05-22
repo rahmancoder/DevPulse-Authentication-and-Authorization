@@ -9,12 +9,11 @@ import config from "../../config";
 
 
 
-
 const signUpUserIntoDB = async (payload: IUser) => {
 
     const { name, email, password, role } = payload;
 
-    console.log(payload);
+    // console.log(payload);
 
     const hashPassword = await bcrypt.hash(password, 10);
 
@@ -37,12 +36,13 @@ const loginUserIntoDB = async (payload: { email: string, password: string }) => 
 
     const { email, password } = payload;
 
-    console.log(payload);
+    // console.log(payload);
 
     const userData = await pool.query(
         `
     SELECT * FROM users WHERE email = $1
     `, [email]);
+
 
     if (userData.rows.length === 0) {
         throw new Error("Invalid email or password");
@@ -68,7 +68,7 @@ const loginUserIntoDB = async (payload: { email: string, password: string }) => 
         role: user.role,
     };
 
-    const accessToken = jwt.sign(jwtPayload, config.jwt_secret_key, { expiresIn: "1d" });
+    const accessToken = jwt.sign(jwtPayload, config.jwt_secret_key, { expiresIn: "7d" });
 
     const userAdditionalInfo = {
         id: user.id,

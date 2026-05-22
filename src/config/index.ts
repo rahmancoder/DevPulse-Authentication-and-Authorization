@@ -1,5 +1,3 @@
-// ALL environment configuratiuon will be here
-
 import { env } from "process";
 
 import dotenv from "dotenv";

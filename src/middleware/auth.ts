@@ -8,7 +8,7 @@ import { pool } from "../db";
 const auth = (...roles: ROLES[]) => {
 
 
-    console.log(roles);
+    // console.log(roles);
 
     return async (req: Request, res: Response, next: NextFunction) => {
 
@@ -16,14 +16,10 @@ const auth = (...roles: ROLES[]) => {
 
             //  console.log(roles);
 
-            //1.cheking the accesstoken exist or not
-            //2. if token exist then validate and verify token
-            //3.finding the user from the database
-            //4. if user is allowed to route certain api or not
 
             const token = req.headers.authorization;
 
-            console.log(token);
+            // console.log(token);
 
             if (!token) {
                 return res.status(401).json({
@@ -35,7 +31,7 @@ const auth = (...roles: ROLES[]) => {
 
             const decodedToken = jwt.verify(token as string, config.jwt_secret_key) as JwtPayload;
 
-            console.log(decodedToken);
+            // console.log(decodedToken);
 
 
             const useData = await pool.query(
@@ -66,10 +62,7 @@ const auth = (...roles: ROLES[]) => {
 
 
 
-            // Now we have to set global namespace 
             req.user = decodedToken;
-
-            // We can use this req.user value in CreateIssue service business logic to set reporter_id from req.user.id
 
 
             next();

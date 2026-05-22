@@ -10,10 +10,7 @@ const createIssueIntoDB = async (payload: any, userID: number) => {
     const reporter_id = userID;
     // const { title, description, type } = payload;
 
-    // Now to get user id from reporter_i ,
-    // I need to verify the user with valid token JWT payload
-    // Where we will set req.user value globally cause we need user id here
-    // user id as reporter_id from req.user.id
+
 
     const result = await pool.query(`
         INSERT INTO issues (title, description, type, reporter_id)
@@ -30,13 +27,10 @@ const createIssueIntoDB = async (payload: any, userID: number) => {
 
 const getAllIssuesFromDB = async (query: IssueQuery) => {
 
-    // const result = await pool.query(`
-    //     SELECT * FROM issues
-    // `);
+
 
     const { sort = "newest", type, status } = query;
 
-    // console.log("Received query parameters:", { sort, type, status });
 
     let queryfilter = `SELECT * FROM issues `;
 
@@ -77,8 +71,7 @@ const getAllIssuesFromDB = async (query: IssueQuery) => {
         SELECT id, name, role FROM users WHERE id IN (SELECT reporter_id FROM issues)
     `);
 
-    // return { issues: result.rows, reporterInfo: reporterInfo.rows };
-    // return { issues: result, reporterInfo: reporterInfo };
+
 
     const issues = issueResult.rows;
 
@@ -118,11 +111,6 @@ const getAllIssuesFromDB = async (query: IssueQuery) => {
 
 
 
-
-
-
-
-
 };
 
 
@@ -150,8 +138,8 @@ const getSingleIssueByIdFromDB = async (id: string) => {
 
 
     // const issues = issueResult.rows[0];
-
     // const users = reporterInfo.rows[0];
+
     const reporter = reporterInfo.rows[0];
 
 
@@ -182,11 +170,6 @@ const getSingleIssueByIdFromDB = async (id: string) => {
     return formattedIssue;
 
 
-
-
-
-    // return formattedIssues;
-    // return formattedIssues.rows;
 
     // return formattedIssues.rows[0];
 };
@@ -219,7 +202,7 @@ const updateIssueInDB = async (id: string, payload: IIssue, userID: string) => {
 
 
     const { title, description, type, status } = payload;
-    console.log("Payload received for update:", payload);
+
 
 
     if (user.id === issue.reporter_id && user.role == "contributor" && issue.status == "open"
@@ -245,7 +228,6 @@ const updateIssueInDB = async (id: string, payload: IIssue, userID: string) => {
 
 
 
-
 };
 
 
@@ -255,9 +237,6 @@ const updateIssueInDB = async (id: string, payload: IIssue, userID: string) => {
 
 const deleteIssueFromDB = async (id: string) => {
 
-
-    // Do i need to check here from database users table 
-    // for maintainer role or not 
 
     const result = await pool.query(`
         DELETE FROM issues WHERE id=$1 RETURNING *

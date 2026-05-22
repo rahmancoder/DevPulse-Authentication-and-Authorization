@@ -1,7 +1,4 @@
-// response request handler
-
 import type { Response } from "express";
-import { stat } from "node:fs";
 
 
 type TResponse<T> = {

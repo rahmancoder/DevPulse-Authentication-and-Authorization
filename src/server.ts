@@ -1,6 +1,3 @@
-// Assignment 2 Satrts Here
-
-
 import { initDB } from "./db";
 import config from "./config";
 import app from "./app";

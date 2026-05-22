@@ -8,21 +8,13 @@ const createIssue = async (req: Request, res: Response) => {
     try {
 
         const userID = req.user?.id;
-        console.log("User ID from JWT Payload:", userID);
+
 
         const result = await issueService.createIssueIntoDB(req.body, userID);
-        // console.log("Issue Controller:", req.user);
 
-        console.log("Issue Controller:", req.user?.id);
+        // console.log("Issue Controller:", req.user?.id);
+        // console.log(result);
 
-
-        console.log(result);
-
-        // res.status(201).json({
-        //     success: true,
-        //     message: "Issue created successfully",
-        //     data: result,
-        // });
 
 
         sendResponse(res, {
@@ -36,12 +28,6 @@ const createIssue = async (req: Request, res: Response) => {
     }
 
     catch (error: any) {
-        // res.status(500).json({
-        //     success: false,
-        //     message: "Failed to create issue",
-        //     error: error.message,
-        // });
-
 
         sendResponse(res, {
             statusCode: 500,
@@ -64,21 +50,8 @@ const getAllIssues = async (req: Request, res: Response) => {
 
         const result = await issueService.getAllIssuesFromDB(query);
 
-        console.log("query result:", result);
+        // console.log("query result:", result);
 
-        // const { issues, reporterInfo } = result;
-
-        // console.log("Issues:", issues);
-        // console.log("Reporter Info:", reporterInfo);
-
-
-
-
-        // res.status(200).json({
-        //     success: true,
-        //     message: "Issues retrieved successfully",
-        //     data: result,
-        // });
 
         sendResponse(res, {
             statusCode: 200,
@@ -90,14 +63,6 @@ const getAllIssues = async (req: Request, res: Response) => {
     }
 
     catch (error: any) {
-
-        // res.status(500).json({
-        //     success: false,
-        //     message: "Failed to get issues",
-        //     error: error.message,
-        // });
-
-
 
         sendResponse(res, {
             statusCode: 500,
@@ -118,19 +83,14 @@ const getSingleIssue = async (req: Request, res: Response) => {
     const { id } = req.params;
     // console.log(req.params.id);
 
-    console.log(id);
+    // console.log(id);
 
     try {
         const result = await issueService.getSingleIssueByIdFromDB(id as string);
 
-        console.log(result);
+        // console.log(result);
 
         if (!result) {
-            // return res.status(404).json({
-            //     success: false,
-            //     message: "Issue not found",
-            //     data: {},
-            // });
 
             return sendResponse(res, {
                 statusCode: 404,
@@ -140,11 +100,6 @@ const getSingleIssue = async (req: Request, res: Response) => {
             });
         }
 
-        // res.status(200).json({
-        //     success: true,
-        //     message: "Single Issue retrieved successfully",
-        //     data: result,
-        // });
 
         sendResponse(res, {
             statusCode: 200,
@@ -156,11 +111,6 @@ const getSingleIssue = async (req: Request, res: Response) => {
     }
 
     catch (error: any) {
-        // res.status(500).json({
-        //     success: false,
-        //     message: "Failed to get issue",
-        //     error: error.message,
-        // });
 
         sendResponse(res, {
             statusCode: 500,
@@ -181,19 +131,14 @@ const updateIssue = async (req: Request, res: Response) => {
     try {
 
         const userID = req.user?.id;
-        console.log("User ID from JWT Payload:", userID);
+        // console.log("User ID from JWT Payload:", userID);
 
         const result = await issueService.updateIssueInDB(id as string, req.body, userID);
 
-        console.log("Controller result:", result);
+        // console.log("Controller result:", result);
 
 
         if (!result) {
-            // return res.status(404).json({
-            //     success: false,
-            //     message: "Issue not found",
-            //     data: {},
-            // });
 
             return sendResponse(res, {
                 statusCode: 404,
@@ -203,12 +148,6 @@ const updateIssue = async (req: Request, res: Response) => {
             });
         }
 
-
-        // res.status(200).json({
-        //     success: true,
-        //     message: "Issue updated successfully",
-        //     data: result,
-        // });
 
 
         sendResponse(res, {
@@ -220,11 +159,7 @@ const updateIssue = async (req: Request, res: Response) => {
     }
 
     catch (error: any) {
-        // res.status(500).json({
-        //     success: false,
-        //     message: "Failed to update issue",
-        //     error: error.message,
-        // });
+
 
         sendResponse(res, {
             statusCode: 500,
@@ -245,14 +180,9 @@ const deleteIssue = async (req: Request, res: Response) => {
 
         const result = await issueService.deleteIssueFromDB(id as string);
 
-        console.log("Controller result:", result);
+        // console.log("Controller result:", result);
 
         if (result.rowCount === 0) {
-            // return res.status(404).json({
-            //     success: false,
-            //     message: "Issue not found",
-            //     data: {},
-            // });
 
 
             return sendResponse(res, {
@@ -263,11 +193,6 @@ const deleteIssue = async (req: Request, res: Response) => {
             });
         }
 
-        // res.status(200).json({
-        //     success: true,
-        //     message: "Issue deleted successfully",
-        //     data: {},
-        // });
 
 
         sendResponse(res, {
@@ -280,11 +205,6 @@ const deleteIssue = async (req: Request, res: Response) => {
     }
 
     catch (error: any) {
-        // res.status(500).json({
-        //     success: false,
-        //     message: "Failed to delete issue",
-        //     error: error.message,
-        // });
 
         sendResponse(res, {
             statusCode: 500,

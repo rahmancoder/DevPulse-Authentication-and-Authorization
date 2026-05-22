@@ -5,13 +5,13 @@ import sendResponse from "../../utility/sendResponse";
 const signUpUser = async (req: Request, res: Response) => {
     //  console.log(req.body);
 
-    console.log("coonection ok");
+    // console.log("coonection ok");
     try {
 
         const result = await authService.signUpUserIntoDB(req.body);
 
-        console.log(req.body);
-        console.log(result);
+        // console.log(req.body);
+        // console.log(result);
 
         sendResponse(res, {
             statusCode: 201,
@@ -36,9 +36,7 @@ const signUpUser = async (req: Request, res: Response) => {
     };
 
 
-    // res.status(201).json({
-    //     message: "User signed up successfully",
-    // });
+
 }
 
 const loginUser = async (req: Request, res: Response) => {
@@ -47,9 +45,9 @@ const loginUser = async (req: Request, res: Response) => {
 
         const { token } = result;
 
-        console.log(token);
+        // console.log(token);
 
-        console.log(result);
+        // console.log(result);
 
         res.status(200).json({
             success: true,
