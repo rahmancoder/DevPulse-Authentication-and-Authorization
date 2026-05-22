@@ -148,7 +148,36 @@ const getSingleIssueByIdFromDB = async (id: string) => {
 
 const updateIssueInDB = async (id: string, payload: IIssue) => {
 
-    const { title, description, type, status, updated_at } = payload;
+
+    // const userInfo = await pool.query(`
+    //     SELECT id, name, role FROM users WHERE id=$1
+    // `, [userID]);
+
+
+    // const reporterInfo = await pool.query(`
+    //     SELECT * FROM issues WHERE id=$1
+    // `, [id]);
+
+
+    // if (userInfo.rows.length === 0) {
+    //     throw new Error("User not found");
+    // }
+
+    // if (reporterInfo.rows.length === 0) {
+    //     throw new Error("Issue not found");
+    // }
+
+    // const user = userInfo.rows[0];
+    // const issue = reporterInfo.rows[0];
+
+    // if (user.id === issue.reporter_id && user.role == "contributor" && issue.status == "open"
+    //     || user.role == "maintainer") {
+
+    // }
+
+    const { title, description, type } = payload;
+
+    console.log("Payload received for update:", payload);
 
     const result = await pool.query(`
         UPDATE issues
@@ -156,11 +185,10 @@ const updateIssueInDB = async (id: string, payload: IIssue) => {
         title=$1, 
         description=$2, 
         type=$3, 
-        status=COALESCE($4, status),
         updated_at=NOW()
-        WHERE id=$5
+        WHERE id=$4
         RETURNING *
-    `, [title, description, type, status, updated_at, id]);
+    `, [title, description, type, id]);
 
     return result.rows[0];
 };

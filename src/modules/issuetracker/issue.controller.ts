@@ -120,12 +120,15 @@ const updateIssue = async (req: Request, res: Response) => {
 
     try {
 
+        // const userID = req.user?.id;
+        // console.log("User ID from JWT Payload:", userID);
+
         const result = await issueService.updateIssueInDB(id as string, req.body);
 
-        console.log(result);
+        console.log("Controller result:", result);
 
 
-        if (result.rows.length === 0) {
+        if (!result) {
             return res.status(404).json({
                 success: false,
                 message: "Issue not found",
@@ -137,7 +140,7 @@ const updateIssue = async (req: Request, res: Response) => {
         res.status(200).json({
             success: true,
             message: "Issue updated successfully",
-            data: result.rows[0],
+            data: result,
         });
     }
 
