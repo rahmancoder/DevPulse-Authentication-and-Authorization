@@ -3,6 +3,7 @@ import type { Application, Request, Response } from "express";
 import express from "express";
 import { authRoutes } from "./modules/auth/auth.route";
 import { issueRoutes } from "./modules/issuetracker/issue.route";
+import globalErrorHandler from "./middleware/globalErrorHandler";
 
 
 const app: Application = express();
@@ -24,6 +25,10 @@ app.get("/", (req: Request, res: Response) => {
 app.use("/api/auth", authRoutes);
 
 app.use("/api/issues", issueRoutes);
+
+
+
+app.use(globalErrorHandler);
 
 export default app;
 
