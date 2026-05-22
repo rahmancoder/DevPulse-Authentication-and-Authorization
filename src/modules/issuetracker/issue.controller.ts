@@ -60,7 +60,9 @@ const getAllIssues = async (req: Request, res: Response) => {
 
     try {
 
-        const result = await issueService.getAllIssuesFromDB();
+        const query = req.query;
+
+        const result = await issueService.getAllIssuesFromDB(query);
 
         console.log(result);
 

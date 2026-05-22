@@ -9,3 +9,9 @@ export interface IIssue {
     updated_at: Date;
 }
 
+export interface IssueQuery {
+    sort?: "newest" | "oldest";
+    type?: "bug" | "feature_request";
+    status?: "open" | "in_progress" | "resolved";
+}
+

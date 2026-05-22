@@ -1,6 +1,6 @@
 import type { Request } from "express";
 import { pool } from "../../db";
-import type { IIssue } from "./issues.interface";
+import type { IIssue, IssueQuery } from "./issues.interface";
 
 
 const createIssueIntoDB = async (payload: any, userID: number) => {
@@ -28,15 +28,45 @@ const createIssueIntoDB = async (payload: any, userID: number) => {
 };
 
 
-const getAllIssuesFromDB = async () => {
+const getAllIssuesFromDB = async (query: IssueQuery) => {
 
     // const result = await pool.query(`
     //     SELECT * FROM issues
     // `);
 
-    const issueResult = await pool.query(`
-        SELECT * FROM issues
-    `);
+    const { sort = "newest", type, status } = query;
+
+    let queryfilter = `SELECT * FROM issues `;
+
+    const queryKeys: string[] = [];
+    const queryValues: string[] = [];
+
+    if (type) {
+        queryValues.push("type");
+        queryKeys.push(`type=$${queryValues.length}`);
+    }
+
+    if (status) {
+        queryValues.push("status");
+        queryKeys.push(`status=$${queryValues.length}`);
+    }
+
+    if (queryValues.length > 0) {
+        queryfilter += `WHERE ${queryKeys.join(" AND ")} `;
+    }
+
+    if (sort === "newest") {
+        queryfilter += `ORDER BY created_at DESC`;
+    }
+    else {
+        queryfilter += `ORDER BY created_at ASC`;
+    }
+
+    const issueResult = await pool.query(queryfilter, queryValues);
+
+    // const issueResult = await pool.query(`
+    //     SELECT * FROM issues
+    // `);
 
     const reporterInfo = await pool.query(`
         SELECT id, name, role FROM users WHERE id IN (SELECT reporter_id FROM issues)
