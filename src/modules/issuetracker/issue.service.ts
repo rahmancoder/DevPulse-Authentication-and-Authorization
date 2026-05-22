@@ -58,7 +58,7 @@ const getAllIssuesFromDB = async (query: IssueQuery) => {
     if (sort === "newest") {
         queryfilter += `ORDER BY created_at DESC`;
     }
-    else {
+    if (sort === "oldest") {
         queryfilter += `ORDER BY created_at ASC`;
     }
 
