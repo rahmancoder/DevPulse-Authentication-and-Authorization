@@ -2,10 +2,11 @@
 
 This is a secure and scalable **Issue Tracking Backend API** built with TypeScript , Express and modern Node.js authentication and role-based authorization(RBAC).  
 
-This system supports user registration, login, JWT authentication, and  Issue Tracking for software/website bugs or feature_request which will be maintain by certain Role called `maintainer` and a `contributor`.
+This system supports user registration, login, JWT authentication, and  Issue Tracking for software/website bugs or feature_request which will be maintain by certain Role called `maintainer` and a `contributor`. 
+
+At the end, the technical video covers 2 topics.  
 
 ---
-
 
 ---
 
@@ -288,6 +289,10 @@ Header: Authorization: <JWT_TOKEN>
 | `500` | Internal Server Error |
 
 
+## Technical Video Covers this 2 Topics
+1. What are the main differences between SQL (PostgreSQL) and NoSQL (MongoDB) regarding schema design and scaling?
+
+2. What is database connection pooling in PostgreSQL, and why is it preferred over opening a new client connection for every request?
 
 ##  Conclusion
 
