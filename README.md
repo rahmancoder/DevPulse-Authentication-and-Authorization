@@ -38,7 +38,7 @@ At the end, the technical video covers 2 topics.
 
 ##  Packages installation and SetUp
 
-## ⚙️ Installation & Setup
+##  Installation & Setup
 
 ### 1 Initialize Node Project
 
