@@ -2,7 +2,7 @@
 
 This is a secure and scalable **Issue Tracking Backend API** built with TypeScript , Express and modern Node.js authentication and role-based authorization(RBAC).  
 
-This system supports user registration, login, JWT authentication, and  Issue Tracking for software/website bugs or feature_request which will be maintain by certain Role called `maintainer` and a `contributor`. 
+This system supports user signup/registration, login, JWT authentication, and  Issue Tracking for software/website bugs or feature_request which will be maintain by certain Role called `maintainer` and a `contributor`. 
 
 At the end, the technical video covers 2 topics.  
 
@@ -29,7 +29,7 @@ At the end, the technical video covers 2 topics.
 
 | Role | Permissions |
 | --- | --- |
-| **contributor** | Signup, login, create issues, view issues |
+| **contributor** | signup, login, create issues, view issues |
 | **maintainer** | All contributor permissions + update any issue, delete issues, manage workflow, access metrics |
 
 ---
@@ -240,7 +240,7 @@ JWT_SECRET_KEY
 | 3 | POST | `/api/issues` | Protected | contributor, maintainer | Create new issue |
 | 4 | GET | `/api/issues` | Public | All | Get all issues (filter/sort supported) |
 | 5 | GET | `/api/issues/:id` | Public | All | Get single issue |
-| 6 | PATCH | `/api/issues/:id` | Protected | Maintainer / Owner (limited) | Update issue |
+| 6 | PUT/PATCH | `/api/issues/:id` | Protected | Maintainer / Owner (limited) | Update issue |
 | 7 | DELETE | `/api/issues/:id` | Protected | Maintainer only | Delete issue |
 
 ---
@@ -259,7 +259,9 @@ Header: Authorization: <JWT_TOKEN>
 
 
 ### 4. Get All Issues (Public)
-`GET /api/issues?sort=newest&type=bug&status=open`
+`GET /api/issues?sort=newest`
+`GET /api/issues?type=bug`
+`GET /api/issues?status=open`
 
 ### 5. Get Single Issue
 `GET /api/issues/:id`
