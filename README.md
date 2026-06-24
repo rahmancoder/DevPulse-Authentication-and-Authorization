@@ -1,313 +1,481 @@
-#  DevPulse-Authentication-and-Authorization
 
-This is a secure and scalable **Issue Tracking Backend API** built with TypeScript , Express and modern Node.js authentication and role-based authorization(RBAC).  
+# 🚼 Requirements Specification - DevPulse Authentication and Authorization
 
-This system supports user signup/registration, login, JWT authentication, and  Issue Tracking for software/website bugs or feature_request which will be maintain by certain Role called `maintainer` and a `contributor`. 
-
-At the end, the technical video covers 2 topics.  
-
----
-
----
-
-##  Project Features
-
-|  Features                        |
-| ---------------------------------|
-| Runtime environment              |
-| Type-safe JavaScript/TypeScript  |
-| Dynamic Routing                  |
-| Relational database              |
-| Raw SQL  Direct database queries |
-| Password hashing                 |
-| JWT authentication               |
-| Standard HTTP status handling    |
+> Internal Tech Issue & Feature Tracker
+> 
+> 
+> *A collaborative platform for software teams to report bugs, suggest features, and coordinate resolutions.*
+> 
 
 ---
 
-##  User Roles & Permissions
+## 🛠️ Technology Stack
 
-| Role | Permissions |
+| Technology | Note |
 | --- | --- |
-| **contributor** | signup, login, create issues, view issues |
-| **maintainer** | All contributor permissions + update any issue, delete issues, manage workflow, access metrics |
+| Node.js | LTS runtime (24.x or higher) |
+| TypeScript | use latest version, dont use beta version |
+| Express.js | Modular router architecture |
+| PostgreSQL | Relational database, native `pg` driver only |
+| Raw SQL | Direct `pool.query()` calls, absolutely no query builders, ORMs, or SQL JOINs |
+| bcrypt | Password hashing, salt rounds between 8 and 12 |
+| jsonwebtoken | JWT generation & verification (standard tokens) |
 
 ---
 
+## 👥 User Roles & Permissions
 
-
-##  Packages installation and SetUp
-
-##  Installation & Setup
-
-### 1 Initialize Node Project
-
-```bash
-npm init -y
-```
-
-### 2 Install TypeScript
-
-```bash
-npm install -D typescript
-```
-
-### 3 Initialize TypeScript Config
-
-```bash
-npx tsc --init
-```
-
-### 4 Install Express
-
-```bash
-npm install express
-```
-
-### 5 Install PostgreSQL Driver
-
-```bash
-npm install pg
-```
-
-### 6 Install Environment Variable Package
-
-```bash
-npm install dotenv
-```
-
-### 7 Install Password Hashing Package
-
-```bash
-npm install bcrypt
-```
-
-### 8 Install JWT Authentication Package
-
-```bash
-npm install jsonwebtoken
-```
-
-### 9 Install CORS
-
-```bash
-npm install cors
-```
-
-### 10 Install Type Definitions
-
-```bash
-npm install -D @types/node
-npm install -D @types/express
-npm install -D @types/pg
-npm install -D @types/bcrypt
-npm install -D @types/jsonwebtoken
-npm install -D @types/cors
-```
-
-###  Run Development Server
-
-```bash
-"dev": "tsx watch src/server.ts",
-
-npm run dev
-
-```
-
-
-###  After build and Deployment Run Development Server
-
-```bash
-"start": "node dist/server.js",
-"build": "tsup"
-
-npm build
-npm start
-
-
-npm i -g vercel
-vercel login
-vercel --prod
-
-.env includes
-PORT
-DATABSE_URL
-JWT_SECRET_KEY
-
-```
-
-
-
-##  Project Folder/File Structure includes
-
-```text
-├── src
-│   ├── config
-│   │   └── index.ts
-│   │
-│   ├── db
-│   │   └── index.ts
-│   │
-│   ├── middleware
-│   │   ├── auth.ts
-│   │   ├── globalErrorHandler.ts
-│   │   └── index.d.ts
-│   │
-│   ├── modules
-│   │   ├── auth
-│   │   │   ├── auth.controller.ts
-│   │   │   ├── auth.route.ts
-│   │   │   ├── auth.service.ts
-│   │   │   └── authUser.interface.ts
-│   │   │
-│   │   └── issuetracker
-│   │       ├── issue.controller.ts
-│   │       ├── issue.route.ts
-│   │       ├── issue.service.ts
-│   │       └── issues.interface.ts
-│   │
-│   ├── types
-│   │   └── index.ts
-│   │
-│   ├── utility
-│   │   └── sendResponse.ts
-│   │
-│   ├── app.ts
-│   └── server.ts
-│
-├── .gitignore
-├── README.md
-├── package-lock.json
-├── package.json
-└── tsconfig.json
-
-```
-
-
-### Deployment File needed
-```text
-├── tsup.config.ts
-├── vercel.json
-
-```
-
-##  DevPulse Database, Routing and Authentication System Flows
-
-
-### Security Rules
-- Passwords are never returned in responses
-- JWT required for protected endpoints
-- Role checks enforced before privileged actions
-
----
-
-### Database Schema
-
-### TABLE users
-
-| Field | Description |
+| Role | Allowed Actions |
 | --- | --- |
-| id | Auto-increment ID |
-| name | User full name |
-| email | Unique email |
-| password | Hashed password |
-| role | contributor / maintainer |
-| created_at | Account creation timestamp |
-| updated_at | Last update timestamp |
+| **contributor** | • Register and log in<br>• Create new issues (bug or feature request)<br>• View all issues<br>• Update own issue field |
+| **maintainer** | • All contributor permissions<br>• Update any issue field<br>• Delete any issue<br>• Change issue workflow status independently<br>|
 
-### TABLE issues
+---
 
-| Field | Description |
+## 🔐 Authentication & Authorization System
+
+- **JWT Flow:** Client sends credentials → Server validates & hashes/compares → Server returns signed JWT → Client attaches token to `Authorization: <token>` header → Server verifies signature & expiry before processing.
+- **Security Rules:**
+    - Passwords are never exposed in responses or logs.
+    - Protected endpoints reject requests without a valid JWT.
+    - Role verification occurs before privileged operations.
+
+---
+
+## 🗄️ Database Schema Design
+
+### Table 1: `users`
+
+| Field | Requirement (Plain Text) |
 | --- | --- |
-| id | Auto-increment ID |
-| title | Issue title (max 150 chars) |
-| description | Issue details (min 20 chars) |
-| type | bug / feature_request |
-| status | open / in_progress / resolved |
-| reporter_id | User ID who created issue |
-| created_at | Creation timestamp |
-| updated_at | Update timestamp |
+| `id` | Auto-incrementing unique identifier for each account |
+| `name` | Full display name of the team member, must be provided |
+| `email` | Valid login address, must be unique across all accounts, must be provided |
+| `password` | Encrypted string stored securely, must be provided during registration, never returned in responses |
+| `role` | Determines system access level, defaults to `contributor`, must be `contributor` or `maintainer` |
+| `created_at` | Timestamp marking when the account was created, automatically generated on insert |
+| `updated_at` | Timestamp marking when the account was last updated, automatically refreshed on update |
+
+### Table 2: `issues`
+
+| Field | Requirement (Plain Text) |
+| --- | --- |
+| `id` | Auto-incrementing unique identifier for each reported item |
+| `title` | Short descriptive headline, must be provided, maximum 150 characters |
+| `description` | Detailed explanation of the problem or suggestion, must be provided, minimum 20 characters |
+| `type` | Categorizes the entry, must be either `bug` or `feature_request` |
+| `status` | Current workflow state, defaults to `open`. Status must be one of: `open`, `in_progress`, `resolved` |
+| `reporter_id` | References the user who submitted the issue (no foreign key constraint required; validate in application logic) |
+| `created_at` | Timestamp marking when the issue was created, automatically generated on insert |
+| `updated_at` | Timestamp marking when the issue was last updated, automatically refreshed on update |
 
 ---
 
-##  ROUTING AND API ROUTES TABLE (7 Endpoints)
-###  Routing 7/7
 
-| # | Method | Endpoint | Access | Role | Description |
-| --- | --- | --- | --- | --- | --- |
-| 1 | POST | `/api/auth/signup` | Public | All | Register new user |
-| 2 | POST | `/api/auth/login` | Public | All | Login & get JWT |
-| 3 | POST | `/api/issues` | Protected | contributor, maintainer | Create new issue |
-| 4 | GET | `/api/issues` | Public | All | Get all issues (filter/sort supported) |
-| 5 | GET | `/api/issues/:id` | Public | All | Get single issue |
-| 6 | PUT/PATCH | `/api/issues/:id` | Protected | Maintainer / Owner (limited) | Update issue |
-| 7 | DELETE | `/api/issues/:id` | Protected | Maintainer only | Delete issue |
+## 🌐 API Endpoints Specification
 
----
+### 🔹 Authentication Module
 
-##  ROUTING AND API ENDPOINTS DETAILS
+### 1. User Registration
 
-### 1. Signup (Public)
+**Access:** Public
+
+**Description:** Register a new user account with contributor or maintainer role
+
+**Endpoint**
+
 `POST /api/auth/signup`
 
-### 2. Login (Public)
+**Request Body**
+
+```json
+{
+  "name": "John Doe",
+  "email": "john.doe@devpulse.com",
+  "password": "securePassword123",
+  "role": "contributor"
+}
+```
+
+**Success Response (201 Created)**
+
+```json
+{
+  "success": true,
+  "message": "User registered successfully",
+  "data": {
+    "id": 1,
+    "name": "John Doe",
+    "email": "john.doe@devpulse.com",
+    "role": "contributor",
+    "created_at": "2026-01-20T09:00:00Z",
+    "updated_at": "2026-01-20T09:00:00Z"
+  }
+}
+
+```
+
+
+---
+
+### 2. User Login
+
+**Access:** Public
+
+**Description:** Authenticate user and receive JWT token
+
+**Endpoint**
+
 `POST /api/auth/login`
 
-### 3. Create Issue (Protected)
-`POST /api/issues`  
-Header: Authorization: <JWT_TOKEN>
+**Request Body**
 
+```json
+{
+  "email": "john.doe@devpulse.com",
+  "password": "securePassword123"
+}
 
-### 4. Get All Issues (Public)
+```
+
+**Success Response (200 OK)**
+
+```json
+{
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "user": {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john.doe@devpulse.com",
+      "role": "contributor",
+      "created_at": "2026-01-20T09:00:00Z",
+      "updated_at": "2026-01-20T09:00:00Z"
+    }
+  }
+}
+
+```
+
+> 💡 **Hint:** When signing the JWT during login, include the user's `id`, `name`, and `role` in the token payload. These fields will be needed later to identify the requester and enforce permissions.
+> 
+
+---
+
+### 🔹 Issues Module
+
+### 3. Create Issue
+
+**Access:** Authenticated users (`contributor`, `maintainer`)
+
+**Description:** Create a new bug report or feature request
+
+**Endpoint**
+
+`POST /api/issues`
+
+**Headers**
+
+```
+Authorization: <JWT_TOKEN>
+```
+
+**Request Body**
+
+```json
+{
+  "title": "Database connection timeout under load",
+  "description": "Pool exhausts after 50+ concurrent queries, causing 500 errors",
+  "type": "bug"
+}
+```
+
+**Success Response (201 Created)**
+
+```json
+{
+  "success": true,
+  "message": "Issue created successfully",
+  "data": {
+    "id": 45,
+    "title": "Database connection timeout under load",
+    "description": "Pool exhausts after 50+ concurrent queries, causing 500 errors",
+    "type": "bug",
+    "status": "open",
+    "reporter_id": 1,
+    "created_at": "2026-01-20T10:30:00Z",
+    "updated_at": "2026-01-20T10:30:00Z"
+  }
+}
+```
+
+> 💡 **Hint:** The `reporter_id` is extracted from the decoded JWT (`req.user.id`), not from the request body.
+> 
+
+---
+
+### 4. Get All Issues
+
+**Access:** Public
+
+**Description:** Retrieve all issues with optional sorting and filtering
+
+**Endpoint**
+
 `GET /api/issues?sort=newest`
-`GET /api/issues?type=bug`
-`GET /api/issues?status=open`
+
+**Query Parameters (`let’s take a challenge`)**
+
+| Param | Values | Default |
+| --- | --- | --- |
+| `sort` | `newest`, `oldest` | `newest` |
+| `type` | `bug`, `feature_request` | (none) |
+| `status` | `open`, `in_progress`, `resolved` | (none) |
+
+**Success Response (200 OK)**
+
+```json
+{
+  "success": true,
+  "message": "Issues retrived successfully",
+  "data": [
+    {
+      "id": 45,
+      "title": "Database connection timeout under load",
+      "description": "Pool exhausts after 50+ concurrent queries, causing 500 errors",
+      "type": "bug",
+      "status": "open",
+      "reporter": {
+        "id": 1,
+        "name": "John Doe",
+        "role": "contributor"
+      },
+      "created_at": "2026-01-20T10:30:00Z",
+      "updated_at": "2026-01-20T14:45:00Z"
+    }
+  ]
+}
+
+```
+
+> 💡 **Hint:** To include `reporter` details without JOINs, fetch issues first, then fetch reporter data for each issue in a separate query (or batch with `WHERE id IN (...)`).
+> 
+
+---
 
 ### 5. Get Single Issue
+
+**Access:** Public
+
+**Description:** Retrieve full details of a specific issue
+
+**Endpoint**
+
 `GET /api/issues/:id`
 
-### 6. Update Issue (Protected) (Maintainer) and (Contributor can only His own, if its 'open')
-`PUT /api/issues/:id`  
-Header: Authorization: <JWT_TOKEN>
+**Success Response (200 OK)**
+
+```json
+{
+  "success": true,
+  "message": "Issue retrived successfully",
+  "data": {
+    "id": 45,
+    "title": "Database connection timeout under load",
+    "description": "Pool exhausts after 50+ concurrent queries, causing 500 errors",
+    "type": "bug",
+    "status": "open",
+    "reporter": {
+      "id": 1,
+      "name": "John Doe",
+      "role": "contributor"
+    },
+    "created_at": "2026-01-20T10:30:00Z",
+    "updated_at": "2026-01-20T14:45:00Z"
+  }
+}
+
+```
+
+---
+
+### 6. Update Issue
+
+**Access:** Maintainer (any issue) OR Contributor (own issue, only if status is `open`)
+
+**Description:** Update issue title, description, or type
+
+**Endpoint**
+
+`PATCH /api/issues/:id`
+
+**Headers**
+
+```
+Authorization: <JWT_TOKEN>
+```
+
+**Request Body**
+
+```json
+{
+  "title": "Updated: Database pool exhaustion fix needed",
+  "description": "Updated description with reproduction steps...",
+  "type": "bug"
+}
+```
+
+**Success Response (200 OK)**
+
+```json
+{
+  "success": true,
+  "message": "Issue updated successfully",
+  "data": {
+    "id": 45,
+    "title": "Updated: Database pool exhaustion fix needed",
+    "description": "Updated description with reproduction steps...",
+    "type": "bug",
+    "status": "in_progress",
+    "reporter_id": 1,
+    "created_at": "2026-01-20T10:30:00Z",
+    "updated_at": "2026-01-20T14:45:00Z"
+  }
+}
+```
+
+---
+
+### 7. Delete Issue
+
+**Access:** Maintainer only
+
+**Description:** Permanently remove an issue from the system
+
+**Endpoint**
+
+`DELETE /api/issues/:id`
+
+**Headers**
+
+```
+Authorization: <JWT_TOKEN>
+```
+
+**Success Response (200 OK)**
+
+```json
+{
+  "success": true,
+  "message": "Issue deleted successfully"
+}
+```
+
+---
+
+## 🚨 Common Response Patterns
+
+**Standard Success Response Structure**
+
+```json
+{
+  "success": true,
+  "message": "Operation description",
+  "data": "Response data"
+}
+```
+
+**Standard Error Response Structure**
+
+```json
+{
+  "success": false,
+  "message": "Error description",
+  "errors": "Error details"
+}
+```
+
+**HTTP Status Codes**
+
+*(Tip: [`http-status-codes`](https://www.npmjs.com/package/http-status-codes) package for consistent status code references)*
+
+| Code | Reason Phrase | Usage |
+| --- | --- | --- |
+| `200` | OK | Successful GET, PATCH, PUT, DELETE |
+| `201` | Created | Successful POST (resource created) |
+| `204` | No Content | Successful DELETE with no response body |
+| `400` | Bad Request | Validation errors, invalid input, duplicate resource |
+| `401` | Unauthorized | Missing, expired, or invalid JWT token |
+| `403` | Forbidden | Valid token but insufficient role/permissions |
+| `404` | Not Found | Requested resource does not exist |
+| `409` | Conflict | Business logic conflict (e.g., editing resolved issue) |
+| `500` | Internal Server Error | Unexpected server or database error |
+
+---
+
+## 🎤 Technical  Video ( Any 2)
+
+**Questions:**
+
+1. How does the Node.js event loop execute asynchronous tasks without blocking the single main thread?
+2. What is the purpose of `next()` in Express middleware, and what happens if it is omitted in a route handler?
+3. How do you create a centralized error-handling middleware in Express to safely catch both sync and async errors?
+4. What are the main differences between SQL (PostgreSQL) and NoSQL (MongoDB) regarding schema design and scaling?
+5. What is database connection pooling in PostgreSQL, and why is it preferred over opening a new client connection for every request?
 
 
-### 7. Delete Issue (Protected) (Only Maintainer)
-`DELETE /api/issues/:id`  
-Header: Authorization: <JWT_TOKEN>
+---
+
+## 📬 Guidelines
+
+### 1️⃣ Codebase Requirements
+
+**Architecture & Code Quality:**
+
+- Use **modular architecture**: separate `modules/`, `utils/`, `config/`, and `middleware/` directories
+
+- Create **reusable utility functions** for common tasks (response formatting, error handling, SQL queries)
+
+- The **DRY principle**: avoid code duplication; extract shared logic into helpers
+- Code **clean and readable**: meaningful variable names, consistent formatting, inline comments for complex logic
+
+- Use **TypeScript strictly**: no `any` types, proper interfaces for request/response bodies
+
+**Critical Requirement:**
+⚠️ **Must follow the `API Endpoints Specification` exactly**—including endpoint paths, HTTP methods, request body structure, and response format.
+
+---
+
+### 2️⃣ Deployment Requirements
+
+- Deploy backend to **Vercel**, **Render**, or **Railway**
+- Use **NeonDB**, **Supabase**, or **ElephantSQL** for PostgreSQL
+- Ensure CORS and environment variables are properly configured
+
+[**README.md](http://readme.md/) must include:**
+
+- Project name, live URL, features, tech stack
+- Setup steps, API endpoint list, database schema summary
+- Keep it clear and professional
+
+---
+
+---
+
+### 3️⃣ Final Checklist
 
 
-## Standard HTTP Status Codes Used in the DevPulse Project
 
-| Code | Reason Phrase |
-| --- | --- |
-| `200` | OK |
-| `201` | Created |
-| `204` | No Content |
-| `400` | Bad Request |
-| `401` | Unauthorized |
-| `403` | Forbidden |
-| `404` | Not Found |
-| `409` | Conflict |
-| `500` | Internal Server Error |
+```
+✅ GitHub Repo (Public):      <https://github.com/yourusername/devpulse>
+✅ Live Deployment (Public):  <https://devpulse-api.vercel.app>
+✅ Interview Video (Public):  <https://drive.google.com/>... or <https://youtu.be/>...
+
+```
 
 
-## Technical Video Covers this 2 Topics
-1. What are the main differences between SQL (PostgreSQL) and NoSQL (MongoDB) regarding schema design and scaling?
-
-2. What is database connection pooling in PostgreSQL, and why is it preferred over opening a new client connection for every request?
-
-##  Conclusion
-
-DevPulse is a backend system designed for managing software issues (bugs & feature requests) with strict authentication and role-based authorization technology.
-
-In Summary this DevPulse project includes:
-- JWT-based authentication
-- Role-based access control (RBAC)
-- Raw SQL queries (no ORM)
-- Modular Pattern Express architecture
-- Secure password hashing
 
 
-## Author 
 
-MD MUSTAFIZUR RAHMAN @rahmancoder all rights reserved.
